@@ -84,8 +84,8 @@ export function PortfolioScene({
         camera={{ position: [0, 8.5, 13.5], fov: 45 }}
         onPointerMissed={() => onSelectProject(null)}
       >
-        <color attach="background" args={['#38bdf8']} />
-        <fog attach="fog" args={['#7dd3fc', 24, 62]} />
+        <color attach="background" args={['#6499E9']} />
+        <fog attach="fog" args={['#6499E9', 26, 64]} />
 
         <ambientLight intensity={0.8} />
         <hemisphereLight args={['#e0f2fe', '#1e3a8a', 0.55]} />
