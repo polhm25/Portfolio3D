@@ -23,7 +23,6 @@ export function App() {
     selectSection,
     goHome,
     clearSelection,
-    resetCamera,
     toggleViewMode,
   } = usePortfolioState();
 
@@ -43,17 +42,10 @@ export function App() {
   return (
     <div className="relative min-h-screen w-full bg-slate-950 text-slate-100">
       <HeaderBar
-        projects={projects}
-        sections={sections}
         sceneArea={sceneArea}
-        selectedProjectId={selectedProjectId}
-        selectedSectionId={selectedSectionId}
         viewMode={viewMode}
         webGLSupported={webGLSupported}
-        onSelectProject={selectProject}
-        onSelectSection={selectSection}
         onGoHome={goHome}
-        onResetCamera={resetCamera}
         onToggleViewMode={toggleViewMode}
       />
 

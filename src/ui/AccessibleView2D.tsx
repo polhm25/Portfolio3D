@@ -21,7 +21,7 @@ export function AccessibleView2D({
   const contact = sections.find((s) => s.id === 'contact');
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 pb-16 pt-36 sm:pt-32">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 pb-16 pt-24">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
         <h2 className="text-lg font-semibold text-white">Vista 2D accesible</h2>
         <p className="mt-1 text-sm text-slate-300">
