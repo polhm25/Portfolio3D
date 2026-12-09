@@ -54,8 +54,9 @@ export function CameraRig({ selectedProject, resetSignal }: CameraRigProps) {
       enableDamping
       dampingFactor={0.08}
       minDistance={4}
-      maxDistance={22}
-      maxPolarAngle={Math.PI / 2.2}
+      maxDistance={26}
+      minPolarAngle={0}
+      maxPolarAngle={Math.PI}
       onStart={() => {
         isTransitioning.current = false;
       }}
