@@ -18,25 +18,39 @@ export function HeaderBar({
   onGoHome,
   onToggleViewMode,
 }: HeaderBarProps) {
+  const is3D = viewMode === '3d';
+
   return (
     <header
       className={
-        viewMode === '3d'
+        is3D
           ? 'pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-4 p-4 sm:p-6'
-          : 'sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-slate-800/80 bg-slate-950/90 p-4 backdrop-blur sm:px-6'
+          : 'sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-5 py-3.5 backdrop-blur-md sm:px-10'
       }
     >
       <div className="pointer-events-auto">
-        <h1 className="text-base font-bold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(15,23,42,0.55)] sm:text-lg">
+        <h1
+          className={`text-base font-bold tracking-tight sm:text-lg ${
+            is3D
+              ? 'text-white drop-shadow-[0_2px_6px_rgba(15,23,42,0.55)]'
+              : 'text-slate-900'
+          }`}
+        >
           {PROFILE.name}
         </h1>
-        <p className="text-xs font-medium text-white/90 drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)]">
+        <p
+          className={`text-xs font-medium ${
+            is3D
+              ? 'text-white/90 drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)]'
+              : 'text-slate-500'
+          }`}
+        >
           {PROFILE.role}
         </p>
       </div>
 
       <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
-        {viewMode === '3d' && sceneArea === 'projects' && (
+        {is3D && sceneArea === 'projects' && (
           <button
             type="button"
             onClick={onGoHome}
@@ -50,11 +64,15 @@ export function HeaderBar({
         <button
           type="button"
           onClick={onToggleViewMode}
-          disabled={!webGLSupported && viewMode === '2d'}
-          aria-label={viewMode === '3d' ? 'Cambiar a vista 2D accesible' : 'Cambiar a escena 3D'}
-          className="inline-flex items-center gap-1.5 rounded-full border border-sky-300/40 bg-slate-950/65 px-3.5 py-1.5 text-xs font-semibold text-sky-100 shadow-md backdrop-blur-md transition hover:bg-slate-950/85 focus:outline-none focus:ring-2 focus:ring-white disabled:cursor-not-allowed disabled:opacity-50"
+          disabled={!webGLSupported && !is3D}
+          aria-label={is3D ? 'Cambiar a vista 2D accesible' : 'Cambiar a escena 3D'}
+          className={
+            is3D
+              ? 'inline-flex items-center gap-1.5 rounded-full border border-sky-300/40 bg-slate-950/65 px-3.5 py-1.5 text-xs font-semibold text-sky-100 shadow-md backdrop-blur-md transition hover:bg-slate-950/85 focus:outline-none focus:ring-2 focus:ring-white disabled:cursor-not-allowed disabled:opacity-50'
+              : 'inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50'
+          }
         >
-          {viewMode === '3d' ? (
+          {is3D ? (
             <>
               <LayoutGrid className="h-3.5 w-3.5 text-sky-300" />
               Vista 2D
