@@ -84,13 +84,17 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
     };
   }, [hovered]);
 
-  useFrame((_, delta) => {
+  const floatPhase = project.position[0] * 0.7 + project.position[2] * 0.5;
+
+  useFrame(({ clock }, delta) => {
     if (groupRef.current) {
-      const targetY = isSelected ? 0.35 : hovered ? 0.2 : 0;
+      const hoverLift = isSelected ? 0.35 : hovered ? 0.2 : 0;
+      const bobOffset = Math.sin(clock.elapsedTime * 1.2 + floatPhase) * 0.14;
+      const targetY = hoverLift + bobOffset;
       groupRef.current.position.y = THREE.MathUtils.damp(
         groupRef.current.position.y,
         targetY,
-        8,
+        6,
         delta
       );
     }
@@ -124,10 +128,14 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
         onPointerOut={handlePointerOut}
         onClick={handleClick}
       >
-        {/* Base platform / island */}
+        {/* Base platform / floating island */}
         <mesh position={[0, 0, 0]} receiveShadow castShadow>
-          <cylinderGeometry args={[1.45, 1.15, 0.4, 8]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.7} metalness={0.15} />
+          <cylinderGeometry args={[1.45, 1.25, 0.36, 8]} />
+          <meshStandardMaterial color="#1e293b" roughness={0.75} metalness={0.1} />
+        </mesh>
+        <mesh position={[0, -0.58, 0]} castShadow>
+          <coneGeometry args={[1.22, 0.85, 7]} />
+          <meshStandardMaterial color="#334155" roughness={0.9} />
         </mesh>
 
         {/* Status ring */}
