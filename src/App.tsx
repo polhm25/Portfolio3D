@@ -17,6 +17,7 @@ export function App() {
     selectedSection,
     focusPosition,
     viewMode,
+    theme,
     webGLSupported,
     resetSignal,
     selectProject,
@@ -24,6 +25,7 @@ export function App() {
     goHome,
     clearSelection,
     toggleViewMode,
+    toggleTheme,
   } = usePortfolioState();
 
   const [isTransitioningArea, setIsTransitioningArea] = useState(false);
@@ -44,9 +46,11 @@ export function App() {
       <HeaderBar
         sceneArea={sceneArea}
         viewMode={viewMode}
+        theme={theme}
         webGLSupported={webGLSupported}
         onGoHome={goHome}
         onToggleViewMode={toggleViewMode}
+        onToggleTheme={toggleTheme}
       />
 
       {viewMode === '3d' ? (
@@ -55,6 +59,7 @@ export function App() {
             projects={projects}
             sections={sections}
             sceneArea={sceneArea}
+            theme={theme}
             selectedProjectId={selectedProjectId}
             selectedSectionId={selectedSectionId}
             focusPosition={focusPosition}
@@ -65,9 +70,9 @@ export function App() {
           />
           <div
             aria-hidden="true"
-            className={`pointer-events-none fixed inset-0 z-10 bg-[#6499E9] transition-opacity duration-500 ${
-              isTransitioningArea ? 'opacity-35' : 'opacity-0'
-            }`}
+            className={`pointer-events-none fixed inset-0 z-10 transition-opacity duration-500 ${
+              theme === 'night' ? 'bg-[#091124]' : 'bg-[#6499E9]'
+            } ${isTransitioningArea ? 'opacity-35' : 'opacity-0'}`}
           />
           {!selectedProject && !selectedSection && (
             <p className="pointer-events-none fixed bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-800 bg-slate-950/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur">
@@ -80,13 +85,14 @@ export function App() {
           projects={projects}
           sections={sections}
           selectedProjectId={selectedProjectId}
+          theme={theme}
           webGLSupported={webGLSupported}
           onSelectProject={selectProject}
         />
       )}
 
-      <ProjectPanel project={selectedProject} onClose={clearSelection} />
-      <SectionPanel section={selectedSection} onClose={clearSelection} />
+      <ProjectPanel project={selectedProject} theme={theme} onClose={clearSelection} />
+      <SectionPanel section={selectedSection} theme={theme} onClose={clearSelection} />
     </div>
   );
 }

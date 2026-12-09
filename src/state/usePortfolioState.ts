@@ -10,12 +10,14 @@ import {
 } from './portfolioState';
 
 export type SceneArea = 'home' | 'projects';
+export type ThemeMode = 'day' | 'night';
 
 export function usePortfolioState() {
   const webGLSupported = useMemo(() => detectWebGLSupport(), []);
   const [viewMode, setViewMode] = useState<ViewMode>(() =>
     getInitialViewMode({ hasWebGL: webGLSupported })
   );
+  const [theme, setTheme] = useState<ThemeMode>('day');
   const [sceneArea, setSceneArea] = useState<SceneArea>('home');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedSectionId, setSelectedSectionId] = useState<SectionId | null>(null);
@@ -82,6 +84,10 @@ export function usePortfolioState() {
     });
   }, [webGLSupported]);
 
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'day' ? 'night' : 'day'));
+  }, []);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && (selectedProjectId !== null || selectedSectionId !== null)) {
@@ -102,6 +108,7 @@ export function usePortfolioState() {
     selectedSection,
     focusPosition,
     viewMode,
+    theme,
     webGLSupported,
     resetSignal,
     selectProject,
@@ -110,5 +117,6 @@ export function usePortfolioState() {
     clearSelection,
     resetCamera,
     toggleViewMode,
+    toggleTheme,
   };
 }
