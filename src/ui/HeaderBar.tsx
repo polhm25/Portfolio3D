@@ -19,7 +19,13 @@ export function HeaderBar({
   onToggleViewMode,
 }: HeaderBarProps) {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-4 p-4 sm:p-6">
+    <header
+      className={
+        viewMode === '3d'
+          ? 'pointer-events-none fixed inset-x-0 top-0 z-20 flex items-start justify-between gap-4 p-4 sm:p-6'
+          : 'sticky top-0 z-20 flex items-start justify-between gap-4 border-b border-slate-800/80 bg-slate-950/90 p-4 backdrop-blur sm:px-6'
+      }
+    >
       <div className="pointer-events-auto">
         <h1 className="text-base font-bold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(15,23,42,0.55)] sm:text-lg">
           {PROFILE.name}

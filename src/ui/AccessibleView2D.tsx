@@ -21,7 +21,7 @@ export function AccessibleView2D({
   const contact = sections.find((s) => s.id === 'contact');
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 pb-16 pt-24">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 pb-16 pt-8">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
         <h2 className="text-lg font-semibold text-white">Vista 2D accesible</h2>
         <p className="mt-1 text-sm text-slate-300">
@@ -98,7 +98,7 @@ export function AccessibleView2D({
                     onClick={() => onSelectProject(isSelected ? null : project.id)}
                     className="text-xs font-semibold text-sky-400 hover:underline focus:outline-none focus:ring-2 focus:ring-sky-400"
                   >
-                    {isSelected ? 'Ocultar ficha lateral' : 'Abrir ficha lateral'}
+                    {isSelected ? 'Ocultar detalle' : 'Ver detalle'}
                   </button>
                   <div className="flex gap-2">
                     {project.links.map((link) => (
