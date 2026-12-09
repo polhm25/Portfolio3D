@@ -138,7 +138,7 @@ export function PortfolioScene({
               />
             ))}
 
-        <CameraRig focusPosition={focusPosition} resetSignal={resetSignal} />
+        <CameraRig sceneArea={sceneArea} focusPosition={focusPosition} resetSignal={resetSignal} />
       </Canvas>
     </div>
   );

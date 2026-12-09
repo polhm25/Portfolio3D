@@ -4,7 +4,10 @@ import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 
+import type { SceneArea } from '../state/usePortfolioState';
+
 interface CameraRigProps {
+  sceneArea: SceneArea;
   focusPosition: [number, number, number] | null;
   resetSignal: number;
 }
@@ -12,14 +15,23 @@ interface CameraRigProps {
 const OVERVIEW_POS = new THREE.Vector3(0, 9.5, 16.5);
 const OVERVIEW_TARGET = new THREE.Vector3(0, 0, 0);
 
-export function CameraRig({ focusPosition, resetSignal }: CameraRigProps) {
+export function CameraRig({ sceneArea, focusPosition, resetSignal }: CameraRigProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
   const desiredPos = useRef(OVERVIEW_POS.clone());
   const desiredTarget = useRef(OVERVIEW_TARGET.clone());
   const isTransitioning = useRef(false);
+  const prevArea = useRef<SceneArea>(sceneArea);
 
   useEffect(() => {
+    if (prevArea.current !== sceneArea) {
+      prevArea.current = sceneArea;
+      // Start slightly closer/angled so switching areas glides like a flight
+      camera.position.set(sceneArea === 'projects' ? 3.2 : -2.6, 5.2, 10.5);
+      if (controlsRef.current) {
+        controlsRef.current.target.set(0, -0.5, 0);
+      }
+    }
     if (focusPosition) {
       const [x, y, z] = focusPosition;
       desiredTarget.current.set(x, y + 0.6, z);
@@ -29,7 +41,7 @@ export function CameraRig({ focusPosition, resetSignal }: CameraRigProps) {
       desiredPos.current.copy(OVERVIEW_POS);
     }
     isTransitioning.current = true;
-  }, [focusPosition, resetSignal]);
+  }, [sceneArea, focusPosition, resetSignal, camera]);
 
   useFrame((_, delta) => {
     if (!isTransitioning.current || !controlsRef.current) return;

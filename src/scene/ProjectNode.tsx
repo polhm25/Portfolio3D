@@ -39,6 +39,8 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
         6,
         delta
       );
+      const nextGroupScale = THREE.MathUtils.damp(groupRef.current.scale.x, 1, 6, delta);
+      groupRef.current.scale.setScalar(nextGroupScale);
     }
     if (ringRef.current) {
       const targetScale = isSelected ? 1.15 : hovered ? 1.07 : 1;
@@ -66,6 +68,8 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
     <group position={project.position}>
       <group
         ref={groupRef}
+        position={[0, -1.4, 0]}
+        scale={0.45}
         onPointerOver={handlePointerOver}
         onPointerOut={handlePointerOut}
         onClick={handleClick}
