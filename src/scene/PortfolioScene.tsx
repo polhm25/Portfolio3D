@@ -1,8 +1,10 @@
 import { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
+import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Project } from '../data/projects';
 import { CameraRig } from './CameraRig';
+import { CentralHubIsland } from './IslandModels';
 import { ProjectNode } from './ProjectNode';
 
 interface PortfolioSceneProps {
@@ -34,7 +36,7 @@ const CLOUDS: CloudConfig[] = [
   { position: [0, -6.5, -6], scale: 1.9, speed: 0.13 },
   { position: [-10, -7.0, 8], scale: 1.5, speed: 0.2 },
   { position: [11, -6.0, -4], scale: 1.6, speed: 0.18 },
-  { position: [-2, 9.0, 10], scale: 1.7, speed: 0.16 },
+  { position: [-2, 10.5, -24], scale: 1.7, speed: 0.16 },
   { position: [4, -5.0, 16], scale: 1.4, speed: 0.23 },
 ];
 
@@ -50,19 +52,19 @@ function DriftingCloud({ position, scale, speed }: CloudConfig) {
   return (
     <group ref={ref} position={position} scale={scale}>
       <mesh position={[0, 0, 0]}>
-        <icosahedronGeometry args={[1.2, 1]} />
+        <sphereGeometry args={[1.15, 24, 18]} />
         <meshStandardMaterial color="#ffffff" roughness={0.95} />
       </mesh>
-      <mesh position={[1.1, -0.15, 0.2]}>
-        <icosahedronGeometry args={[0.9, 1]} />
+      <mesh position={[1.05, -0.15, 0.2]}>
+        <sphereGeometry args={[0.85, 20, 16]} />
         <meshStandardMaterial color="#f8fafc" roughness={0.95} />
       </mesh>
-      <mesh position={[-1.05, -0.2, -0.1]}>
-        <icosahedronGeometry args={[0.85, 1]} />
+      <mesh position={[-1.0, -0.2, -0.1]}>
+        <sphereGeometry args={[0.82, 20, 16]} />
         <meshStandardMaterial color="#f1f5f9" roughness={0.95} />
       </mesh>
-      <mesh position={[0.25, 0.45, -0.2]}>
-        <icosahedronGeometry args={[0.75, 1]} />
+      <mesh position={[0.25, 0.42, -0.2]}>
+        <sphereGeometry args={[0.72, 20, 16]} />
         <meshStandardMaterial color="#ffffff" roughness={0.95} />
       </mesh>
     </group>
@@ -87,25 +89,26 @@ export function PortfolioScene({
         <color attach="background" args={['#6499E9']} />
         <fog attach="fog" args={['#6499E9', 26, 64]} />
 
-        <ambientLight intensity={0.8} />
-        <hemisphereLight args={['#e0f2fe', '#1e3a8a', 0.55]} />
+        <Environment resolution={128}>
+          <Lightformer form="rect" intensity={1.8} position={[0, 10, 0]} scale={[20, 20, 1]} rotation={[Math.PI / 2, 0, 0]} />
+          <Lightformer form="circle" intensity={1.2} position={[10, 4, 8]} scale={5} color="#e0f2fe" />
+        </Environment>
+
+        <ambientLight intensity={0.65} />
+        <hemisphereLight args={['#e0f2fe', '#1e3a8a', 0.5]} />
         <directionalLight
           position={[10, 14, 8]}
-          intensity={1.4}
+          intensity={1.5}
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
+          shadow-mapSize-width={2048}
+          shadow-mapSize-height={2048}
         />
 
         {CLOUDS.map((cloud, index) => (
           <DriftingCloud key={index} {...cloud} />
         ))}
 
-        {/* Central floating anchor */}
-        <mesh position={[0, -0.3, 0]} receiveShadow castShadow>
-          <cylinderGeometry args={[0.8, 0.35, 0.65, 8]} />
-          <meshStandardMaterial color="#334155" roughness={0.7} />
-        </mesh>
+        <CentralHubIsland />
 
         {projects.map((project) => (
           <ProjectNode
