@@ -51,6 +51,10 @@ export function CameraRig({ selectedProject, resetSignal }: CameraRigProps) {
     <OrbitControls
       ref={controlsRef}
       makeDefault
+      enableRotate
+      enableZoom
+      enablePan
+      keyEvents
       enableDamping
       dampingFactor={0.08}
       minDistance={4}

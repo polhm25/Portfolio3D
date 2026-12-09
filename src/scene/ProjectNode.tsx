@@ -150,14 +150,14 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
 
         <ProjectGeometry kind={project.kind} color={project.color} active={active} />
 
-        <Html position={[0, 2.35, 0]} center distanceFactor={12}>
+        <Html position={[0, 2.2, 0]} center>
           <button
             type="button"
             onClick={() => onSelect(project.id)}
-            className={`whitespace-nowrap rounded-full border px-3 py-1 text-xs font-medium shadow-md transition ${
+            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-md transition ${
               isSelected
                 ? 'border-sky-400 bg-slate-900/95 text-white'
-                : 'border-slate-700 bg-slate-900/80 text-slate-200 hover:border-slate-500'
+                : 'border-slate-700 bg-slate-900/85 text-slate-200 hover:border-slate-500'
             }`}
           >
             {project.title}

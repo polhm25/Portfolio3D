@@ -39,8 +39,8 @@ export function App() {
             onSelectProject={selectProject}
           />
           {!selectedProject && (
-            <p className="pointer-events-none fixed bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full border border-slate-800 bg-slate-950/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur">
-              Arrastra para orbitar · Rueda para zoom · Haz clic en un proyecto o usa la barra superior
+            <p className="pointer-events-none fixed bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-800 bg-slate-950/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur">
+              Clic izquierdo + arrastrar: rotar 360° · Rueda: zoom · Clic derecho / flechas: mover
             </p>
           )}
         </div>

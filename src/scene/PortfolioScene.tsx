@@ -77,7 +77,7 @@ export function PortfolioScene({
   onSelectProject,
 }: PortfolioSceneProps) {
   return (
-    <div className="h-full w-full" aria-label="Escena 3D interactiva de islas flotantes">
+    <div className="h-full w-full touch-none select-none" aria-label="Escena 3D interactiva de islas flotantes">
       <Canvas
         shadows
         dpr={[1, 2]}
