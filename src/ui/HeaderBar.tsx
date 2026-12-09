@@ -30,20 +30,20 @@ export function HeaderBar({
     >
       <div className="pointer-events-auto">
         <h1
-          className={`text-base font-bold tracking-tight sm:text-lg ${
+          className={
             is3D
-              ? 'text-white drop-shadow-[0_2px_6px_rgba(15,23,42,0.55)]'
-              : 'text-slate-900'
-          }`}
+              ? 'font-fun text-2xl font-bold tracking-wide text-white drop-shadow-[0_3px_8px_rgba(15,23,42,0.45)] sm:text-3xl'
+              : 'text-base font-bold tracking-tight text-slate-900 sm:text-lg'
+          }
         >
           {PROFILE.name}
         </h1>
         <p
-          className={`text-xs font-medium ${
+          className={
             is3D
-              ? 'text-white/90 drop-shadow-[0_1px_4px_rgba(15,23,42,0.55)]'
-              : 'text-slate-500'
-          }`}
+              ? 'text-xs font-medium tracking-wide text-white/95 drop-shadow-[0_1px_4px_rgba(15,23,42,0.5)] sm:text-sm'
+              : 'text-xs font-medium text-slate-500'
+          }
         >
           {PROFILE.role}
         </p>

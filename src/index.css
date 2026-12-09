@@ -21,6 +21,10 @@ body,
   font-family: var(--font-display);
 }
 
+.font-fun {
+  font-family: "Fredoka", var(--font-sans);
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
