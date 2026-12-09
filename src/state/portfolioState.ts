@@ -1,4 +1,5 @@
 import type { Project } from '../data/projects';
+import type { PortfolioSection, SectionId } from '../data/sections';
 
 export type ViewMode = '3d' | '2d';
 
@@ -51,4 +52,15 @@ export function selectProjectById(
 ): Project | null {
   if (!id) return null;
   return projects.find((project) => project.id === id) ?? null;
+}
+
+/**
+ * Resolves the currently selected portfolio section from its id.
+ */
+export function selectSectionById(
+  sections: PortfolioSection[],
+  id: SectionId | null
+): PortfolioSection | null {
+  if (!id) return null;
+  return sections.find((section) => section.id === id) ?? null;
 }

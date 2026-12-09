@@ -3,17 +3,16 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import type { Project } from '../data/projects';
 
 interface CameraRigProps {
-  selectedProject: Project | null;
+  focusPosition: [number, number, number] | null;
   resetSignal: number;
 }
 
-const OVERVIEW_POS = new THREE.Vector3(0, 8.5, 13.5);
+const OVERVIEW_POS = new THREE.Vector3(0, 9.5, 16.5);
 const OVERVIEW_TARGET = new THREE.Vector3(0, 0, 0);
 
-export function CameraRig({ selectedProject, resetSignal }: CameraRigProps) {
+export function CameraRig({ focusPosition, resetSignal }: CameraRigProps) {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera } = useThree();
   const desiredPos = useRef(OVERVIEW_POS.clone());
@@ -21,8 +20,8 @@ export function CameraRig({ selectedProject, resetSignal }: CameraRigProps) {
   const isTransitioning = useRef(false);
 
   useEffect(() => {
-    if (selectedProject) {
-      const [x, y, z] = selectedProject.position;
+    if (focusPosition) {
+      const [x, y, z] = focusPosition;
       desiredTarget.current.set(x, y + 0.6, z);
       desiredPos.current.set(x, y + 4.2, z + 6.4);
     } else {
@@ -30,7 +29,7 @@ export function CameraRig({ selectedProject, resetSignal }: CameraRigProps) {
       desiredPos.current.copy(OVERVIEW_POS);
     }
     isTransitioning.current = true;
-  }, [selectedProject, resetSignal]);
+  }, [focusPosition, resetSignal]);
 
   useFrame((_, delta) => {
     if (!isTransitioning.current || !controlsRef.current) return;
@@ -58,7 +57,7 @@ export function CameraRig({ selectedProject, resetSignal }: CameraRigProps) {
       enableDamping
       dampingFactor={0.08}
       minDistance={4}
-      maxDistance={26}
+      maxDistance={28}
       minPolarAngle={0}
       maxPolarAngle={Math.PI}
       onStart={() => {

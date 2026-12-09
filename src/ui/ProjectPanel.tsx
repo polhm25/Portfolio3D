@@ -11,7 +11,7 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
   return (
     <aside
       aria-label={`Detalle del proyecto ${project.title}`}
-      className="fixed inset-x-3 bottom-3 z-20 max-h-[65vh] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/95 p-5 shadow-2xl backdrop-blur sm:inset-x-auto sm:bottom-4 sm:right-4 sm:top-24 sm:max-h-none sm:w-96"
+      className="fixed inset-x-3 bottom-3 z-20 max-h-[65vh] overflow-y-auto rounded-2xl border border-slate-800 bg-slate-950/95 p-5 shadow-2xl backdrop-blur sm:inset-x-auto sm:bottom-4 sm:right-4 sm:top-28 sm:max-h-none sm:w-96"
     >
       <div className="flex items-start justify-between gap-3">
         <div>

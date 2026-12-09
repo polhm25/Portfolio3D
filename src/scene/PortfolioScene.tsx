@@ -3,16 +3,21 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Project } from '../data/projects';
+import type { PortfolioSection, SectionId } from '../data/sections';
 import { CameraRig } from './CameraRig';
-import { CentralHubIsland } from './IslandModels';
 import { ProjectNode } from './ProjectNode';
+import { SectionNode } from './SectionNode';
 
 interface PortfolioSceneProps {
   projects: Project[];
-  selectedId: string | null;
-  selectedProject: Project | null;
+  sections: PortfolioSection[];
+  selectedProjectId: string | null;
+  selectedSectionId: SectionId | null;
+  focusPosition: [number, number, number] | null;
   resetSignal: number;
   onSelectProject: (id: string | null) => void;
+  onSelectSection: (id: SectionId | null) => void;
+  onClearSelection: () => void;
 }
 
 interface CloudConfig {
@@ -73,21 +78,25 @@ function DriftingCloud({ position, scale, speed }: CloudConfig) {
 
 export function PortfolioScene({
   projects,
-  selectedId,
-  selectedProject,
+  sections,
+  selectedProjectId,
+  selectedSectionId,
+  focusPosition,
   resetSignal,
   onSelectProject,
+  onSelectSection,
+  onClearSelection,
 }: PortfolioSceneProps) {
   return (
     <div className="h-full w-full touch-none select-none" aria-label="Escena 3D interactiva de islas flotantes">
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [0, 8.5, 13.5], fov: 45 }}
-        onPointerMissed={() => onSelectProject(null)}
+        camera={{ position: [0, 9.5, 16.5], fov: 45 }}
+        onPointerMissed={onClearSelection}
       >
         <color attach="background" args={['#6499E9']} />
-        <fog attach="fog" args={['#6499E9', 26, 64]} />
+        <fog attach="fog" args={['#6499E9', 28, 66]} />
 
         <Environment resolution={128}>
           <Lightformer form="rect" intensity={1.8} position={[0, 10, 0]} scale={[20, 20, 1]} rotation={[Math.PI / 2, 0, 0]} />
@@ -108,18 +117,25 @@ export function PortfolioScene({
           <DriftingCloud key={index} {...cloud} />
         ))}
 
-        <CentralHubIsland />
+        {sections.map((section) => (
+          <SectionNode
+            key={section.id}
+            section={section}
+            isSelected={section.id === selectedSectionId}
+            onSelect={(id) => onSelectSection(id)}
+          />
+        ))}
 
         {projects.map((project) => (
           <ProjectNode
             key={project.id}
             project={project}
-            isSelected={project.id === selectedId}
+            isSelected={project.id === selectedProjectId}
             onSelect={(id) => onSelectProject(id)}
           />
         ))}
 
-        <CameraRig selectedProject={selectedProject} resetSignal={resetSignal} />
+        <CameraRig focusPosition={focusPosition} resetSignal={resetSignal} />
       </Canvas>
     </div>
   );
