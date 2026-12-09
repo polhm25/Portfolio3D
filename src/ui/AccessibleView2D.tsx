@@ -1,5 +1,6 @@
 import { PROFILE, type Project } from '../data/projects';
 import type { PortfolioSection } from '../data/sections';
+import { TechBadge } from './TechBadge';
 
 interface AccessibleView2DProps {
   projects: Project[];
@@ -82,12 +83,7 @@ export function AccessibleView2D({
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-1.5">
                     {project.stack.map((techItem) => (
-                      <li
-                        key={techItem}
-                        className="rounded-md border border-slate-800 bg-slate-950 px-2 py-0.5 text-xs text-slate-300"
-                      >
-                        {techItem}
-                      </li>
+                      <TechBadge key={techItem} name={techItem} variant="dark" />
                     ))}
                   </ul>
                 </div>
@@ -138,12 +134,7 @@ export function AccessibleView2D({
                 </h4>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
                   {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 text-xs text-slate-200"
-                    >
-                      {item}
-                    </li>
+                    <TechBadge key={item} name={item} variant="dark" />
                   ))}
                 </ul>
               </div>
