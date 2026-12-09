@@ -3,7 +3,6 @@ import {
   Calendar,
   ExternalLink,
   Layers,
-  Lightbulb,
   Smartphone,
   Sparkles,
   Trophy,
@@ -21,13 +20,13 @@ interface ProjectPanelProps {
 function ProjectIcon({ kind }: { kind: ProjectKind }) {
   switch (kind) {
     case 'tower':
-      return <Smartphone className="h-5 w-5" />;
+      return <Smartphone className="h-4 w-4" />;
     case 'court':
-      return <Sparkles className="h-5 w-5" />;
+      return <Sparkles className="h-4 w-4" />;
     case 'arena':
-      return <Trophy className="h-5 w-5" />;
+      return <Trophy className="h-4 w-4" />;
     case 'hub':
-      return <Anchor className="h-5 w-5" />;
+      return <Anchor className="h-4 w-4" />;
   }
 }
 
@@ -52,36 +51,40 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
           visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
       >
-        <div className="h-1.5 w-full shrink-0" style={{ backgroundColor: rendered.color }} />
+        <div className="h-1 w-full shrink-0" style={{ backgroundColor: rendered.color }} />
 
-        {/* Fixed Header */}
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/80 px-5 py-4 sm:px-6">
-          <div className="flex items-start gap-3.5">
-            <div
-              style={{ borderColor: `${rendered.color}55`, color: rendered.color }}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-white shadow-xs"
-            >
-              <ProjectIcon kind={rendered.kind} />
+        {/* Fixed Editorial Header */}
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-6 py-5">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
+              <span
+                style={{ color: rendered.color }}
+                className="inline-flex items-center"
+              >
+                <ProjectIcon kind={rendered.kind} />
+              </span>
+              <span className="font-semibold uppercase tracking-widest text-sky-700">
+                Proyecto
+              </span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: rendered.color }}
+                />
+                {rendered.status}
+              </span>
+              <span>·</span>
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="h-3.5 w-3.5" />
+                {rendered.year}
+              </span>
             </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: rendered.color }}
-                  />
-                  {rendered.status}
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                  <Calendar className="h-3.5 w-3.5" />
-                  {rendered.year}
-                </span>
-              </div>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
-                {rendered.title}
-              </h2>
-              <p className="text-xs text-slate-500 sm:text-sm">{rendered.subtitle}</p>
-            </div>
+
+            <h2 className="font-display mt-2 text-2xl font-medium tracking-tight text-slate-950 sm:text-3xl">
+              {rendered.title}
+            </h2>
+            <p className="mt-0.5 text-sm text-slate-500">{rendered.subtitle}</p>
           </div>
 
           <button
@@ -94,24 +97,21 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
           </button>
         </div>
 
-        {/* Scrollable Body (scrollbar hidden) */}
-        <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 py-4 text-sm leading-relaxed text-slate-600 sm:px-6 sm:py-5">
-          <p>{rendered.summary}</p>
+        {/* Scrollable Editorial Body (scrollbar hidden) */}
+        <div className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-6 py-5 text-sm leading-relaxed text-slate-700">
+          <p className="text-base leading-relaxed text-slate-700">{rendered.summary}</p>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700">
-              <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
-              Valor y problema resuelto
-            </h3>
-            <p className="mt-1.5 text-slate-600">{rendered.problemSolved}</p>
-          </div>
+          <p className="border-l-2 border-slate-300 pl-4 text-sm leading-relaxed text-slate-600">
+            <strong className="font-semibold text-slate-900">Valor aportado: </strong>
+            {rendered.problemSolved}
+          </p>
 
-          <div>
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              <Layers className="h-3.5 w-3.5 text-sky-600" />
+          <div className="border-t border-slate-200 pt-4">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-slate-500">
+              <Layers className="h-3.5 w-3.5 text-sky-700" />
               Stack tecnológico
             </h3>
-            <ul className="mt-2.5 flex flex-wrap gap-1.5">
+            <ul className="mt-3 flex flex-wrap gap-1.5">
               {rendered.stack.map((tech) => (
                 <TechBadge key={tech} name={tech} variant="light" />
               ))}
@@ -120,19 +120,22 @@ export function ProjectPanel({ project, onClose }: ProjectPanelProps) {
         </div>
 
         {/* Fixed Footer */}
-        <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 sm:px-6">
-          {rendered.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
-            >
-              {link.label}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          ))}
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-6 py-3.5">
+          <span className="text-xs text-slate-500">Esc para cerrar</span>
+          <div className="flex flex-wrap gap-2">
+            {rendered.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              >
+                {link.label}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            ))}
+          </div>
         </div>
       </article>
     </div>

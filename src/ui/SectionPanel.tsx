@@ -1,5 +1,4 @@
 import {
-  CheckCircle2,
   Compass,
   Cpu,
   ExternalLink,
@@ -20,13 +19,13 @@ interface SectionPanelProps {
 function SectionIcon({ id }: { id: SectionId }) {
   switch (id) {
     case 'about':
-      return <Compass className="h-5 w-5" />;
+      return <Compass className="h-4 w-4" />;
     case 'projects':
-      return <FolderGit2 className="h-5 w-5" />;
+      return <FolderGit2 className="h-4 w-4" />;
     case 'tech':
-      return <Cpu className="h-5 w-5" />;
+      return <Cpu className="h-4 w-4" />;
     case 'contact':
-      return <Send className="h-5 w-5" />;
+      return <Send className="h-4 w-4" />;
   }
 }
 
@@ -51,30 +50,24 @@ export function SectionPanel({ section, onClose }: SectionPanelProps) {
           visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
         }`}
       >
-        <div className="h-1.5 w-full shrink-0" style={{ backgroundColor: rendered.color }} />
+        <div className="h-1 w-full shrink-0" style={{ backgroundColor: rendered.color }} />
 
-        {/* Fixed Header */}
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/80 px-5 py-4 sm:px-6">
-          <div className="flex items-start gap-3.5">
-            <div
-              style={{ borderColor: `${rendered.color}55`, color: rendered.color }}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border bg-white shadow-xs"
-            >
-              <SectionIcon id={rendered.id} />
-            </div>
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: rendered.color }}
-                />
+        {/* Fixed Editorial Header */}
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200 bg-slate-50/70 px-6 py-5">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-500">
+              <span style={{ color: rendered.color }} className="inline-flex items-center">
+                <SectionIcon id={rendered.id} />
+              </span>
+              <span className="font-semibold uppercase tracking-widest text-sky-700">
                 {rendered.label}
               </span>
-              <h2 className="mt-1 text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
-                {rendered.title}
-              </h2>
-              <p className="text-xs text-slate-500 sm:text-sm">{rendered.subtitle}</p>
             </div>
+
+            <h2 className="font-display mt-2 text-2xl font-medium tracking-tight text-slate-950 sm:text-3xl">
+              {rendered.title}
+            </h2>
+            <p className="mt-0.5 text-sm text-slate-500">{rendered.subtitle}</p>
           </div>
 
           <button
@@ -87,41 +80,34 @@ export function SectionPanel({ section, onClose }: SectionPanelProps) {
           </button>
         </div>
 
-        {/* Scrollable Body (scrollbar hidden) */}
-        <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 py-4 text-sm leading-relaxed text-slate-600 sm:px-6 sm:py-5">
-          <p>{rendered.description}</p>
+        {/* Scrollable Editorial Body (scrollbar hidden) */}
+        <div className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-6 py-5 text-sm leading-relaxed text-slate-700">
+          <p className="text-base leading-relaxed text-slate-700">{rendered.description}</p>
 
           {rendered.highlights.length > 0 && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-              <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-700">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                Aspectos clave
-              </h3>
-              <ul className="mt-2 space-y-1.5 text-slate-600">
-                {rendered.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span
-                      style={{ backgroundColor: rendered.color }}
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ol className="divide-y divide-slate-200 border-y border-slate-200">
+              {rendered.highlights.map((item, idx) => (
+                <li key={item} className="flex gap-4 py-3.5">
+                  <span className="font-display text-base font-medium text-slate-400">
+                    0{idx + 1}
+                  </span>
+                  <p className="text-sm leading-relaxed text-slate-700">{item}</p>
+                </li>
+              ))}
+            </ol>
           )}
 
           {rendered.techGroups && rendered.techGroups.length > 0 && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
               {rendered.techGroups.map((group) => (
                 <div
                   key={group.category}
-                  className="rounded-xl border border-slate-200 bg-slate-50 p-3.5"
+                  className="grid gap-2.5 py-4 sm:grid-cols-12 sm:items-center"
                 >
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 sm:col-span-4">
                     {group.category}
                   </h3>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                  <ul className="flex flex-wrap gap-1.5 sm:col-span-8">
                     {group.items.map((tech) => (
                       <TechBadge key={tech} name={tech} variant="light" />
                     ))}
@@ -132,30 +118,33 @@ export function SectionPanel({ section, onClose }: SectionPanelProps) {
           )}
         </div>
 
-        {/* Fixed Footer when links exist */}
-        {rendered.links && rendered.links.length > 0 && (
-          <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 sm:px-6">
-            {rendered.links.map((link) => {
-              const isMail = link.url.startsWith('mailto:');
-              return (
-                <a
-                  key={link.label}
-                  href={link.url}
-                  target={isMail ? undefined : '_blank'}
-                  rel={isMail ? undefined : 'noreferrer'}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
-                >
-                  {link.label}
-                  {isMail ? (
-                    <Mail className="h-3.5 w-3.5" />
-                  ) : (
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  )}
-                </a>
-              );
-            })}
-          </div>
-        )}
+        {/* Fixed Footer */}
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50/70 px-6 py-3.5">
+          <span className="text-xs text-slate-500">Esc para cerrar</span>
+          {rendered.links && rendered.links.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {rendered.links.map((link) => {
+                const isMail = link.url.startsWith('mailto:');
+                return (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target={isMail ? undefined : '_blank'}
+                    rel={isMail ? undefined : 'noreferrer'}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  >
+                    {link.label}
+                    {isMail ? (
+                      <Mail className="h-3.5 w-3.5" />
+                    ) : (
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </article>
     </div>
   );
