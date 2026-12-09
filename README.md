@@ -85,3 +85,22 @@ Cuatro funcionalidades concretas y comprobables:
 2. **Conflicto entre controles 3D (`OrbitControls`), scroll del panel HTML y navegación por teclado**
    * *Cómo se comprobará pronto:* en el Hito 2, probando abrir/cerrar el panel en pantalla táctil estrecha y recorriendo toda la aplicación únicamente con `Tab`, `Enter` y `Escape`.
    * *Alternativa simplificada:* pausar los controles de órbita cuando el panel de detalle esté abierto en móvil y priorizar la barra superior de selección directa por teclado.
+
+---
+
+## 8. Plan por hitos
+
+Seguimiento iterativo para validar riesgos pronto y asegurar un MVP demostrable:
+
+* **Hito 0 — Propuesta inicial (`README.md`)** *(Completado)*
+  * Definir alcance, MVP, criterios de aceptación, stack, riesgos y plan por hitos para validar con el profesorado.
+* **Hito 1 — Base técnica + prueba temprana de riesgos**
+  * Inicializar proyecto Vite + React + TypeScript + R3F + Tailwind + Vitest.
+  * Crear la fuente única de datos (`src/data/projects.ts`), la **Vista 2D accesible** y una escena 3D mínima navegable para comprobar rendimiento WebGL en móvil/escritorio.
+* **Hito 2 — Interacción 3D ↔ UI**
+  * Implementar objetos interactivos (hover y selección), transición suave de cámara hacia el elemento elegido y sincronización con el panel HTML de detalle.
+* **Hito 3 — Contenido real, accesibilidad y pulido**
+  * Cargar los 3+ proyectos reales (*Vence*, *Web Padel Reservas*, *Club Fútbol Sala*), completar la navegación por teclado (`Tab`/`Enter`/`Escape`), soporte `prefers-reduced-motion` y diseño responsive.
+* **Hito 4 — Pruebas y preparación de la defensa**
+  * Ejecutar tests en Vitest sobre datos/estado, verificar punto por punto los criterios de aceptación y preparar ejemplos de código propio para la presentación.
+
