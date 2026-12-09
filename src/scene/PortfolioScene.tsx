@@ -111,7 +111,7 @@ export function PortfolioScene({
         onPointerMissed={onClearSelection}
       >
         <color attach="background" args={[skyColor]} />
-        <fog attach="fog" args={[skyColor, 28, 66]} />
+        <fog attach="fog" args={[skyColor, 40, 95]} />
 
         {isNight && (
           <Stars radius={55} depth={35} count={1800} factor={3.2} saturation={0.1} fade speed={0.8} />

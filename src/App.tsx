@@ -75,8 +75,11 @@ export function App() {
             } ${isTransitioningArea ? 'opacity-35' : 'opacity-0'}`}
           />
           {!selectedProject && !selectedSection && (
-            <p className="pointer-events-none fixed bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-800 bg-slate-950/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur">
-              Clic izquierdo + arrastrar: rotar 360° · Rueda: zoom · Clic en una isla para explorarla
+            <p className="pointer-events-none fixed bottom-4 left-1/2 z-10 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 rounded-2xl border border-slate-800 bg-slate-950/80 px-3.5 py-1.5 text-center text-xs text-slate-300 backdrop-blur sm:whitespace-nowrap sm:rounded-full sm:px-4">
+              <span className="sm:hidden">Arrastra: rotar · Pellizca: zoom · Toca una isla</span>
+              <span className="hidden sm:inline">
+                Clic izquierdo + arrastrar: rotar 360° · Rueda: zoom · Clic en una isla para explorarla
+              </span>
             </p>
           )}
         </div>
