@@ -36,10 +36,10 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
       groupRef.current.position.y = THREE.MathUtils.damp(
         groupRef.current.position.y,
         targetY,
-        6,
+        3.2,
         delta
       );
-      const nextGroupScale = THREE.MathUtils.damp(groupRef.current.scale.x, 1, 6, delta);
+      const nextGroupScale = THREE.MathUtils.damp(groupRef.current.scale.x, 1, 3.2, delta);
       groupRef.current.scale.setScalar(nextGroupScale);
     }
     if (ringRef.current) {

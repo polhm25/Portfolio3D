@@ -36,7 +36,7 @@ export function App() {
       return;
     }
     setIsTransitioningArea(true);
-    const timer = window.setTimeout(() => setIsTransitioningArea(false), 260);
+    const timer = window.setTimeout(() => setIsTransitioningArea(false), 450);
     return () => window.clearTimeout(timer);
   }, [sceneArea]);
 
@@ -73,8 +73,8 @@ export function App() {
           />
           <div
             aria-hidden="true"
-            className={`pointer-events-none fixed inset-0 z-10 bg-[#6499E9] transition-opacity duration-300 ${
-              isTransitioningArea ? 'opacity-40' : 'opacity-0'
+            className={`pointer-events-none fixed inset-0 z-10 bg-[#6499E9] transition-opacity duration-500 ${
+              isTransitioningArea ? 'opacity-35' : 'opacity-0'
             }`}
           />
           {!selectedProject && !selectedSection && (

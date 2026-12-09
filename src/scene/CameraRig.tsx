@@ -46,8 +46,8 @@ export function CameraRig({ sceneArea, focusPosition, resetSignal }: CameraRigPr
   useFrame((_, delta) => {
     if (!isTransitioning.current || !controlsRef.current) return;
 
-    camera.position.lerp(desiredPos.current, 1 - Math.exp(-5 * delta));
-    controlsRef.current.target.lerp(desiredTarget.current, 1 - Math.exp(-6 * delta));
+    camera.position.lerp(desiredPos.current, 1 - Math.exp(-2.4 * delta));
+    controlsRef.current.target.lerp(desiredTarget.current, 1 - Math.exp(-3.0 * delta));
     controlsRef.current.update();
 
     if (
