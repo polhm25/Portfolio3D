@@ -1,4 +1,4 @@
-export type SectionId = 'about' | 'tech' | 'contact';
+export type SectionId = 'about' | 'projects' | 'tech' | 'contact';
 
 export function AboutIslandModel({ active }: { active: boolean }) {
   const glow = active ? 1.15 : 0.45;
@@ -276,10 +276,51 @@ export function ContactIslandModel({ active }: { active: boolean }) {
   );
 }
 
+export function ProjectsHubModel({ active }: { active: boolean }) {
+  const glow = active ? 0.9 : 0.4;
+  const miniIslands: { pos: [number, number, number]; color: string }[] = [
+    { pos: [-0.42, 0.52, -0.35], color: '#38bdf8' },
+    { pos: [0.42, 0.58, -0.35], color: '#34d399' },
+    { pos: [-0.42, 0.56, 0.35], color: '#fbbf24' },
+    { pos: [0.42, 0.62, 0.35], color: '#a78bfa' },
+  ];
+
+  return (
+    <group position={[0, 0.22, 0]}>
+      {/* Central pedestal */}
+      <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[0.72, 0.85, 0.24, 32]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.45} roughness={0.35} />
+      </mesh>
+      <mesh position={[0, 0.3, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.52, 0.64, 36]} />
+        <meshStandardMaterial color="#818cf8" emissive="#818cf8" emissiveIntensity={glow} />
+      </mesh>
+      {/* 4 miniature floating project cubes */}
+      {miniIslands.map((item, idx) => (
+        <group key={idx} position={item.pos}>
+          <mesh castShadow>
+            <boxGeometry args={[0.3, 0.3, 0.3]} />
+            <meshStandardMaterial
+              color={item.color}
+              emissive={item.color}
+              emissiveIntensity={active ? 0.65 : 0.28}
+              roughness={0.25}
+              metalness={0.2}
+            />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+}
+
 export function SectionModel({ id, active }: { id: SectionId; active: boolean }) {
   switch (id) {
     case 'about':
       return <AboutIslandModel active={active} />;
+    case 'projects':
+      return <ProjectsHubModel active={active} />;
     case 'tech':
       return <TechIslandModel active={active} />;
     case 'contact':

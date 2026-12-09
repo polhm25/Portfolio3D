@@ -21,9 +21,9 @@ describe('Portfolio3D data & state', () => {
     }
   });
 
-  it('provides Sobre mí, Tecnologías and Contacto sections with complete metadata', () => {
+  it('provides Sobre mí, Proyectos, Tecnologías and Contacto sections with complete metadata', () => {
     const ids = SECTIONS.map((s) => s.id);
-    expect(ids).toEqual(['about', 'tech', 'contact']);
+    expect(ids).toEqual(['about', 'projects', 'tech', 'contact']);
     for (const section of SECTIONS) {
       expect(section.label).toBeTruthy();
       expect(section.title).toBeTruthy();

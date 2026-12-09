@@ -9,6 +9,7 @@ export function App() {
   const {
     projects,
     sections,
+    sceneArea,
     selectedProjectId,
     selectedSectionId,
     selectedProject,
@@ -19,6 +20,7 @@ export function App() {
     resetSignal,
     selectProject,
     selectSection,
+    goHome,
     clearSelection,
     resetCamera,
     toggleViewMode,
@@ -29,12 +31,14 @@ export function App() {
       <HeaderBar
         projects={projects}
         sections={sections}
+        sceneArea={sceneArea}
         selectedProjectId={selectedProjectId}
         selectedSectionId={selectedSectionId}
         viewMode={viewMode}
         webGLSupported={webGLSupported}
         onSelectProject={selectProject}
         onSelectSection={selectSection}
+        onGoHome={goHome}
         onResetCamera={resetCamera}
         onToggleViewMode={toggleViewMode}
       />
@@ -44,6 +48,7 @@ export function App() {
           <PortfolioScene
             projects={projects}
             sections={sections}
+            sceneArea={sceneArea}
             selectedProjectId={selectedProjectId}
             selectedSectionId={selectedSectionId}
             focusPosition={focusPosition}
@@ -54,7 +59,7 @@ export function App() {
           />
           {!selectedProject && !selectedSection && (
             <p className="pointer-events-none fixed bottom-4 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-800 bg-slate-950/80 px-4 py-1.5 text-xs text-slate-300 backdrop-blur">
-              Clic izquierdo + arrastrar: rotar 360° · Rueda: zoom · Clic derecho / flechas: mover
+              Clic izquierdo + arrastrar: rotar 360° · Rueda: zoom · Clic en una isla para explorarla
             </p>
           )}
         </div>

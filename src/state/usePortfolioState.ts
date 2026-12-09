@@ -9,11 +9,14 @@ import {
   type ViewMode,
 } from './portfolioState';
 
+export type SceneArea = 'home' | 'projects';
+
 export function usePortfolioState() {
   const webGLSupported = useMemo(() => detectWebGLSupport(), []);
   const [viewMode, setViewMode] = useState<ViewMode>(() =>
     getInitialViewMode({ hasWebGL: webGLSupported })
   );
+  const [sceneArea, setSceneArea] = useState<SceneArea>('home');
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [selectedSectionId, setSelectedSectionId] = useState<SectionId | null>(null);
   const [resetSignal, setResetSignal] = useState(0);
@@ -32,17 +35,33 @@ export function usePortfolioState() {
     selectedProject?.position ?? selectedSection?.position ?? null;
 
   const selectProject = useCallback((id: string | null) => {
-    setSelectedProjectId(id);
     if (id !== null) {
+      setSceneArea('projects');
       setSelectedSectionId(null);
     }
+    setSelectedProjectId(id);
   }, []);
 
   const selectSection = useCallback((id: SectionId | null) => {
-    setSelectedSectionId(id);
+    if (id === 'projects') {
+      setSceneArea('projects');
+      setSelectedSectionId(null);
+      setSelectedProjectId(null);
+      setResetSignal((n) => n + 1);
+      return;
+    }
     if (id !== null) {
+      setSceneArea('home');
       setSelectedProjectId(null);
     }
+    setSelectedSectionId(id);
+  }, []);
+
+  const goHome = useCallback(() => {
+    setSceneArea('home');
+    setSelectedProjectId(null);
+    setSelectedSectionId(null);
+    setResetSignal((n) => n + 1);
   }, []);
 
   const clearSelection = useCallback(() => {
@@ -76,6 +95,7 @@ export function usePortfolioState() {
   return {
     projects: PROJECTS,
     sections: SECTIONS,
+    sceneArea,
     selectedProjectId,
     selectedSectionId,
     selectedProject,
@@ -86,6 +106,7 @@ export function usePortfolioState() {
     resetSignal,
     selectProject,
     selectSection,
+    goHome,
     clearSelection,
     resetCamera,
     toggleViewMode,

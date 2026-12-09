@@ -4,6 +4,7 @@ import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Project } from '../data/projects';
 import type { PortfolioSection, SectionId } from '../data/sections';
+import type { SceneArea } from '../state/usePortfolioState';
 import { CameraRig } from './CameraRig';
 import { ProjectNode } from './ProjectNode';
 import { SectionNode } from './SectionNode';
@@ -11,6 +12,7 @@ import { SectionNode } from './SectionNode';
 interface PortfolioSceneProps {
   projects: Project[];
   sections: PortfolioSection[];
+  sceneArea: SceneArea;
   selectedProjectId: string | null;
   selectedSectionId: SectionId | null;
   focusPosition: [number, number, number] | null;
@@ -79,6 +81,7 @@ function DriftingCloud({ position, scale, speed }: CloudConfig) {
 export function PortfolioScene({
   projects,
   sections,
+  sceneArea,
   selectedProjectId,
   selectedSectionId,
   focusPosition,
@@ -117,23 +120,23 @@ export function PortfolioScene({
           <DriftingCloud key={index} {...cloud} />
         ))}
 
-        {sections.map((section) => (
-          <SectionNode
-            key={section.id}
-            section={section}
-            isSelected={section.id === selectedSectionId}
-            onSelect={(id) => onSelectSection(id)}
-          />
-        ))}
-
-        {projects.map((project) => (
-          <ProjectNode
-            key={project.id}
-            project={project}
-            isSelected={project.id === selectedProjectId}
-            onSelect={(id) => onSelectProject(id)}
-          />
-        ))}
+        {sceneArea === 'home'
+          ? sections.map((section) => (
+              <SectionNode
+                key={section.id}
+                section={section}
+                isSelected={section.id === selectedSectionId}
+                onSelect={(id) => onSelectSection(id)}
+              />
+            ))
+          : projects.map((project) => (
+              <ProjectNode
+                key={project.id}
+                project={project}
+                isSelected={project.id === selectedProjectId}
+                onSelect={(id) => onSelectProject(id)}
+              />
+            ))}
 
         <CameraRig focusPosition={focusPosition} resetSignal={resetSignal} />
       </Canvas>
