@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
 import * as THREE from 'three';
 import type { Project } from '../data/projects';
+import { IslandLabel } from './IslandLabel';
 import { IslandBase, ProjectModel } from './IslandModels';
 
 interface ProjectNodeProps {
@@ -84,19 +84,12 @@ export function ProjectNode({ project, isSelected, onSelect }: ProjectNodeProps)
 
         <ProjectModel kind={project.kind} active={active} />
 
-        <Html position={[0, 1.75, 0]} center>
-          <button
-            type="button"
-            onClick={() => onSelect(project.id)}
-            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-medium shadow-md transition ${
-              isSelected
-                ? 'border-sky-400 bg-slate-900/95 text-white'
-                : 'border-slate-700 bg-slate-900/85 text-slate-200 hover:border-slate-500'
-            }`}
-          >
-            {project.title}
-          </button>
-        </Html>
+        <IslandLabel
+          text={project.title}
+          position={[0, 1.85, 0]}
+          isSelected={isSelected}
+          onClick={() => onSelect(project.id)}
+        />
       </group>
     </group>
   );
