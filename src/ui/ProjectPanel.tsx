@@ -45,17 +45,17 @@ export function ProjectPanel({ project, theme, onClose }: ProjectPanelProps) {
       aria-modal="true"
       aria-label={`Detalle del proyecto ${rendered.title}`}
       onClick={onClose}
-      className={`fixed inset-0 z-30 flex items-center justify-center p-4 transition-colors duration-200 ${
-        visible ? 'bg-slate-950/55 backdrop-blur-sm' : 'bg-slate-950/0'
+      className={`fixed inset-0 z-30 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm transition-opacity duration-300 ease-out ${
+        visible ? 'opacity-100' : 'pointer-events-none opacity-0'
       }`}
     >
       <article
         onClick={(event) => event.stopPropagation()}
-        className={`relative flex h-[min(78vh,540px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border shadow-2xl transition-all duration-200 ease-out ${
+        className={`relative flex h-[min(78vh,540px)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border shadow-2xl transition-[opacity,transform] duration-300 ease-out ${
           isNight
             ? 'border-slate-800 bg-slate-900 text-slate-200'
             : 'border-slate-200 bg-white text-slate-700'
-        } ${visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+        } ${visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-3 scale-[0.97] opacity-0'}`}
       >
         <div className="h-1 w-full shrink-0" style={{ backgroundColor: rendered.color }} />
 

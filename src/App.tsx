@@ -41,8 +41,17 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [sceneArea]);
 
+  const rootBg =
+    viewMode === '2d'
+      ? theme === 'night'
+        ? 'bg-slate-950 text-slate-100'
+        : 'bg-white text-slate-800'
+      : theme === 'night'
+        ? 'bg-[#091124] text-slate-100'
+        : 'bg-[#6499E9] text-slate-100';
+
   return (
-    <div className="relative min-h-screen w-full bg-slate-950 text-slate-100">
+    <div className={`relative min-h-screen w-full transition-colors duration-300 ${rootBg}`}>
       <HeaderBar
         sceneArea={sceneArea}
         viewMode={viewMode}
@@ -54,7 +63,7 @@ export function App() {
       />
 
       {viewMode === '3d' ? (
-        <div className="relative h-screen w-full">
+        <div className="animate-scene-in relative h-screen w-full">
           <PortfolioScene
             projects={projects}
             sections={sections}
@@ -84,14 +93,16 @@ export function App() {
           )}
         </div>
       ) : (
-        <AccessibleView2D
-          projects={projects}
-          sections={sections}
-          selectedProjectId={selectedProjectId}
-          theme={theme}
-          webGLSupported={webGLSupported}
-          onSelectProject={selectProject}
-        />
+        <div className="animate-view-in">
+          <AccessibleView2D
+            projects={projects}
+            sections={sections}
+            selectedProjectId={selectedProjectId}
+            theme={theme}
+            webGLSupported={webGLSupported}
+            onSelectProject={selectProject}
+          />
+        </div>
       )}
 
       <ProjectPanel project={selectedProject} theme={theme} onClose={clearSelection} />
